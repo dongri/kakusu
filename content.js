@@ -66,6 +66,28 @@
     );
   }
 
+  // Scrolls the nearest scroll container under the point that can still move
+  // that way. False when there is none, which leaves it to the viewport.
+  const SCROLLABLE = /^(?:auto|scroll|overlay)$/;
+
+  function scrollUnder(x, y, dx, dy) {
+    for (let el = elementAt(x, y) ?? document.body; el && el !== document.documentElement; el = flatParent(el)) {
+      const style = getComputedStyle(el);
+      const left = SCROLLABLE.test(style.overflowX) ? dx : 0;
+      const top = SCROLLABLE.test(style.overflowY) ? dy : 0;
+      if (!left && !top) continue;
+      const { scrollLeft, scrollTop } = el;
+      el.scrollBy({ left, top, behavior: 'instant' });
+      if (el.scrollLeft !== scrollLeft || el.scrollTop !== scrollTop) return true;
+    }
+    return false;
+  }
+
+  // The parent as rendered: through a slot, or out of a shadow root.
+  function flatParent(el) {
+    return el.assignedSlot ?? el.parentElement ?? el.getRootNode().host ?? null;
+  }
+
   function findFrame(source) {
     for (const frame of document.querySelectorAll('iframe, frame, object')) {
       if (frame.contentWindow === source) return frame;
@@ -91,13 +113,10 @@
   const KEY = 'site:' + location.hostname;
   let selectors = [];
   let styleEl = null;
-  // Set by the open picker, so its list of saved rules follows every change.
-  let onRulesChange = null;
 
   function setRules(list) {
     selectors = list;
     applyStyle();
-    onRulesChange?.();
   }
 
   // A stored rule is only ever allowed to become "<selector> { display: none }".
@@ -302,15 +321,7 @@
     button:disabled { opacity: .4; cursor: default; }
     button.primary { background: #ff453a; border-color: #ff453a; color: #fff; font-weight: 600; }
     button.primary:hover:not(:disabled) { background: #ff5e55; }
-    .toast { display: flex; align-items: center; gap: 12px; width: auto; max-width: calc(100vw - 24px); }
-    .saved { margin-top: 10px; padding-top: 8px; border-top: 1px solid #3a3a3c; }
-    .saved[hidden] { display: none; }
-    ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: 132px; overflow-y: auto; }
-    li { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
-    code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    li button { padding: 2px 8px; font-size: 12px; }
-  `;
+    .toast { display: flex; align-items: center; gap: 12px; width: auto; max-width: calc(100vw - 24px); }  `;
 
   function createHost() {
     const host = document.createElement('div');
@@ -397,30 +408,7 @@
       input,
       hint,
       h('div', { className: 'row' }, widen, narrow, h('span', { className: 'grow' }), cancel, ok),
-    );
-
-    // Rules already saved for this site, so they can be found and deleted
-    // from the same place they were created.
-    const savedHead = h('div', { className: 'hint' });
-    const savedList = h('ul');
-    const saved = h('div', { className: 'saved' }, savedHead, savedList);
-    card.append(saved);
-
-    function renderSaved() {
-      const rules = selectors.filter((s) => typeof s === 'string');
-      saved.hidden = !rules.length;
-      savedHead.textContent = t('popupCount', rules.length);
-      savedList.replaceChildren(
-        ...rules.map((rule) => {
-          const remove = h('button', { type: 'button' }, t('remove'));
-          remove.addEventListener('click', () => removeRule(rule).catch(() => {}));
-          return h('li', {}, h('code', { title: rule }, rule), remove);
-        }),
-      );
-    }
-    renderSaved();
-    onRulesChange = renderSaved;
-    const catcher = h('div', { className: 'catcher' });
+    );    const catcher = h('div', { className: 'catcher' });
     shadow.append(catcher, boxLayer, hoverBox, card);
 
     let current = null;
@@ -465,9 +453,7 @@
       ctl.abort();
       cancelAnimationFrame(frame);
       destroyHost(host);
-      if (closePicker === close) closePicker = null;
-      if (onRulesChange === renderSaved) onRulesChange = null;
-    }
+      if (closePicker === close) closePicker = null;    }
     closePicker = close;
 
     async function confirm() {
@@ -504,12 +490,41 @@
 
     // The catcher covers the viewport, so the page (and any iframe) never sees
     // the pointer while picking; the element is resolved from coordinates.
+    let pointer = null;
     catcher.addEventListener('mousemove', (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
       hovered = elementAt(e.clientX, e.clientY);
     });
     catcher.addEventListener('mouseleave', () => {
+      pointer = null;
       hovered = null;
     });
+
+    // The catcher takes the wheel too, and from there only the viewport
+    // scrolls. A page that scrolls inside a container of its own would be
+    // stuck, so the scroll is handed to whatever is under the pointer.
+    catcher.addEventListener(
+      'wheel',
+      (e) => {
+        // Ctrl + wheel and a trackpad pinch zoom the page instead.
+        if (e.ctrlKey) return;
+        const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1;
+        let dx = e.deltaX * unit;
+        let dy = e.deltaY * unit;
+        if (e.shiftKey && !dx) [dx, dy] = [dy, 0];
+        if (scrollUnder(e.clientX, e.clientY, dx, dy)) e.preventDefault();
+      },
+      { passive: false },
+    );
+
+    // Scrolling moves the page under a pointer that stays where it is.
+    document.addEventListener(
+      'scroll',
+      () => {
+        if (pointer) hovered = elementAt(pointer.x, pointer.y);
+      },
+      { capture: true, passive: true, signal: ctl.signal },
+    );
     catcher.addEventListener('click', (e) => {
       if (!e.isTrusted) return;
       const el = elementAt(e.clientX, e.clientY);

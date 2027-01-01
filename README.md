@@ -30,7 +30,7 @@ It is a small Chrome extension written in plain JavaScript. It has no dependenci
 2. **Adjust** the selection if needed: expand to the parent element, or edit the CSS selector directly. Every element the rule will hide is highlighted as you go.
 3. Press **Enter**. The element disappears and stays hidden every time you visit that site.
 
-Changed your mind? Click **Undo** in the confirmation toast. Later on, open the picker again or the toolbar popup: both list what is hidden on the site, with a **Delete** button for each rule.
+Changed your mind? Click **Undo** in the confirmation toast, or delete the rule later from the toolbar popup.
 
 ## Features
 
@@ -38,7 +38,7 @@ Changed your mind? Click **Undo** in the confirmation toast. Later on, open the 
 - **Expand to parent / Back.** Grow the selection step by step when the element you clicked is too small, and step back if you go too far.
 - **Editable selectors.** The generated CSS selector is shown in a text field, so you can hand-tune it.
 - **Selectors that last.** The generator prefers stable ids and class names and skips ones that look auto-generated (`item-83920`) or describe temporary state (`active`, `is-open`).
-- **Per-site rules.** The picker and the toolbar popup list the rules for the current site. The options page lists every rule for every site. Deleting a rule shows the element again right away.
+- **Per-site rules.** The toolbar popup lists the rules for the current site. The options page lists every rule for every site. Deleting a rule shows the element again right away.
 - **Works with iframes.** Right-clicking inside an embedded frame selects the frame itself.
 - **Can't break the page.** A rule that would hide `<html>` or `<body>` is rejected.
 - **Localized.** English, Japanese, Korean, Simplified Chinese and Traditional Chinese, following the browser's UI language.
