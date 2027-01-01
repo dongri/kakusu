@@ -1,0 +1,132 @@
+{
+  "extDescription": {
+    "message": "右键点击页面上的任意元素，之后在该网站上将其隐藏。",
+    "description": "Extension description."
+  },
+  "menuHide": {
+    "message": "隐藏此元素",
+    "description": "Item in the browser's right-click menu."
+  },
+  "pickerTitle": {
+    "message": "隐藏元素",
+    "description": "Heading of the picker panel."
+  },
+  "selectorLabel": {
+    "message": "CSS 选择器",
+    "description": "Accessible label of the selector text field."
+  },
+  "matchCount": {
+    "message": "匹配的元素：$COUNT$",
+    "description": "How many elements the selector matches.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "matchNone": {
+    "message": "没有匹配的元素",
+    "description": "The selector matches nothing."
+  },
+  "errorWholePage": {
+    "message": "无法隐藏整个页面",
+    "description": "The selector would hide <html> or <body>."
+  },
+  "errorInvalidSelector": {
+    "message": "选择器无效",
+    "description": "The typed CSS selector is not valid."
+  },
+  "hintSelected": {
+    "message": "点击页面上的其他元素可重新选择。按 Enter 确认，按 Esc 取消。",
+    "description": "Help text while an element is selected."
+  },
+  "hintPick": {
+    "message": "请点击要隐藏的元素。按 Esc 取消。",
+    "description": "Help text before any element is selected."
+  },
+  "widen": {
+    "message": "扩大到父元素",
+    "description": "Button: select the parent of the current element."
+  },
+  "narrow": {
+    "message": "返回",
+    "description": "Button: go back to the previously selected child element."
+  },
+  "cancel": {
+    "message": "取消",
+    "description": "Button: close the picker without saving."
+  },
+  "hide": {
+    "message": "隐藏",
+    "description": "Button: save the rule and hide the element."
+  },
+  "toastSaved": {
+    "message": "已保存隐藏规则",
+    "description": "Confirmation after a rule was saved."
+  },
+  "toastSaveFailed": {
+    "message": "保存失败。请刷新页面后重试。",
+    "description": "Saving the rule failed."
+  },
+  "undo": {
+    "message": "撤销",
+    "description": "Button: remove the rule that was just saved."
+  },
+  "popupUnavailable": {
+    "message": "无法在此页面上使用。",
+    "description": "Popup opened on a page the extension cannot run on."
+  },
+  "popupPickFailed": {
+    "message": "无法在此页面上选择元素。",
+    "description": "The picker could not be started from the popup."
+  },
+  "popupCount": {
+    "message": "此网站上已隐藏的元素：$COUNT$",
+    "description": "Number of hide rules for the current site.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEmpty": {
+    "message": "此网站还没有隐藏规则。在页面上右键点击元素，然后选择“隐藏此元素”即可添加。",
+    "description": "Popup text when the current site has no rules."
+  },
+  "popupAllRules": {
+    "message": "所有规则",
+    "description": "Link to the page listing rules for all sites."
+  },
+  "popupPick": {
+    "message": "选择要隐藏的元素",
+    "description": "Button: start picking an element on the current page."
+  },
+  "remove": {
+    "message": "删除",
+    "description": "Button: delete one rule."
+  },
+  "optionsTitle": {
+    "message": "隐藏规则",
+    "description": "Heading of the rules page."
+  },
+  "optionsCount": {
+    "message": "有规则的网站：$COUNT$。删除规则后，对应的元素会重新显示。",
+    "description": "Number of sites that have rules.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "optionsEmpty": {
+    "message": "还没有规则。在页面上右键点击元素，然后选择“隐藏此元素”即可添加。",
+    "description": "Rules page text when nothing is saved."
+  },
+  "removeSite": {
+    "message": "删除此网站的所有规则",
+    "description": "Button: delete every rule of one site."
+  }
+}

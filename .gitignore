@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Packaged extension. The .pem is the private signing key: never commit it.
+*.pem
+*.crx
+*.zip
+
+# Local Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,132 @@
+{
+  "extDescription": {
+    "message": "페이지의 요소를 마우스 오른쪽 버튼으로 클릭하면 해당 사이트에서 계속 숨깁니다.",
+    "description": "Extension description."
+  },
+  "menuHide": {
+    "message": "이 요소 숨기기",
+    "description": "Item in the browser's right-click menu."
+  },
+  "pickerTitle": {
+    "message": "요소 숨기기",
+    "description": "Heading of the picker panel."
+  },
+  "selectorLabel": {
+    "message": "CSS 선택자",
+    "description": "Accessible label of the selector text field."
+  },
+  "matchCount": {
+    "message": "일치하는 요소: $COUNT$",
+    "description": "How many elements the selector matches.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "matchNone": {
+    "message": "일치하는 요소 없음",
+    "description": "The selector matches nothing."
+  },
+  "errorWholePage": {
+    "message": "페이지 전체는 숨길 수 없습니다",
+    "description": "The selector would hide <html> or <body>."
+  },
+  "errorInvalidSelector": {
+    "message": "선택자가 올바르지 않습니다",
+    "description": "The typed CSS selector is not valid."
+  },
+  "hintSelected": {
+    "message": "페이지의 다른 요소를 클릭하면 다시 선택할 수 있습니다. Enter로 확정, Esc로 취소.",
+    "description": "Help text while an element is selected."
+  },
+  "hintPick": {
+    "message": "숨길 요소를 클릭하세요. Esc로 취소.",
+    "description": "Help text before any element is selected."
+  },
+  "widen": {
+    "message": "상위 요소로 확장",
+    "description": "Button: select the parent of the current element."
+  },
+  "narrow": {
+    "message": "되돌리기",
+    "description": "Button: go back to the previously selected child element."
+  },
+  "cancel": {
+    "message": "취소",
+    "description": "Button: close the picker without saving."
+  },
+  "hide": {
+    "message": "숨기기",
+    "description": "Button: save the rule and hide the element."
+  },
+  "toastSaved": {
+    "message": "숨김 규칙을 저장했습니다",
+    "description": "Confirmation after a rule was saved."
+  },
+  "toastSaveFailed": {
+    "message": "저장하지 못했습니다. 페이지를 새로고침한 후 다시 시도하세요.",
+    "description": "Saving the rule failed."
+  },
+  "undo": {
+    "message": "실행 취소",
+    "description": "Button: remove the rule that was just saved."
+  },
+  "popupUnavailable": {
+    "message": "이 페이지에서는 사용할 수 없습니다.",
+    "description": "Popup opened on a page the extension cannot run on."
+  },
+  "popupPickFailed": {
+    "message": "이 페이지에서는 요소를 선택할 수 없습니다.",
+    "description": "The picker could not be started from the popup."
+  },
+  "popupCount": {
+    "message": "이 사이트에서 숨긴 요소: $COUNT$",
+    "description": "Number of hide rules for the current site.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupEmpty": {
+    "message": "이 사이트에는 아직 숨김 규칙이 없습니다. 페이지에서 요소를 마우스 오른쪽 버튼으로 클릭한 다음 ‘이 요소 숨기기’를 선택하면 추가됩니다.",
+    "description": "Popup text when the current site has no rules."
+  },
+  "popupAllRules": {
+    "message": "모든 규칙",
+    "description": "Link to the page listing rules for all sites."
+  },
+  "popupPick": {
+    "message": "숨길 요소 선택",
+    "description": "Button: start picking an element on the current page."
+  },
+  "remove": {
+    "message": "삭제",
+    "description": "Button: delete one rule."
+  },
+  "optionsTitle": {
+    "message": "숨김 규칙",
+    "description": "Heading of the rules page."
+  },
+  "optionsCount": {
+    "message": "규칙이 있는 사이트: $COUNT$. 규칙을 삭제하면 해당 요소가 다시 표시됩니다.",
+    "description": "Number of sites that have rules.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "optionsEmpty": {
+    "message": "아직 규칙이 없습니다. 페이지에서 요소를 마우스 오른쪽 버튼으로 클릭한 다음 ‘이 요소 숨기기’를 선택하면 추가됩니다.",
+    "description": "Rules page text when nothing is saved."
+  },
+  "removeSite": {
+    "message": "이 사이트의 규칙 모두 삭제",
+    "description": "Button: delete every rule of one site."
+  }
+}
